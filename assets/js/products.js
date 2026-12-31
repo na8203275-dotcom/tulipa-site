@@ -181,7 +181,7 @@ window.TULIPA_PRODUCTS = [
     id: "bonnet",
     name: "بونيه ساتان",
     cat: "إكسسوارات",
-    price: null,
+    price: 165,
     oldPrice: null,
     stock: null,
     tag: "",
