@@ -15,7 +15,7 @@ window.TULIPA_PRODUCTS = [
   /* ---------- منشور: عنده اسم وسعر ---------- */
   {
     id: "hyaluronic",
-    name: "سيروم هيالورونيك أسيد وكولاجين",
+    name: "سيروم هيالورونيك أسيد وكولاجين 35 مل",
     cat: "سيرومات",
     price: 300,
     oldPrice: null,
@@ -48,7 +48,7 @@ window.TULIPA_PRODUCTS = [
   },
   {
     id: "alpha-glow",
-    name: "ألفا جلو",
+    name: "ألفا جلو 35 مل",
     cat: "سيرومات",
     price: 290,
     oldPrice: null,
