@@ -131,3 +131,25 @@ window.TULIPA_REVIEWS = [
     text: "والتغليف جيرلي وتحفة بجد أحسن تغليف شوفته"
   }
 ];
+
+/* =================================================================
+   اسكرينات رسايل العميلات — صور حقيقية من واتساب.
+   -----------------------------------------------------------------
+   كل صورة مقصوصة بحيث مفيش اسم عميلة، ولا صورة بروفايل، ولا ردي أنا
+   على الرسالة. الصور اللي كانت صغيرة أو مش واضحة اتشالت خلاص.
+   مفيش على الصور أي تعليق مننا ولا نجوم ولا شارة توثيق.
+   ================================================================= */
+window.TULIPA_REVIEW_SHOTS = [
+  { src: "assets/img/reviews/nail-serum-shot.webp", w: 896, h: 955, alt: "رسالة عميلة عن سيروم الأظافر" },
+  { src: "assets/img/reviews/packaging-shot.webp", w: 548, h: 594, alt: "صور تغليف طلبات عميلات" },
+  { src: "assets/img/reviews/brand-shot.webp", w: 720, h: 718, alt: "رسالة عميلة عن توليبا" },
+  { src: "assets/img/reviews/oil-cleanser-shot.webp", w: 616, h: 530, alt: "رسالة عميلة عن الغسول الزيتي" },
+  { src: "assets/img/reviews/hyaluronic-shot.webp", w: 720, h: 470, alt: "رسالة عميلة عن سيروم الهيالورونيك" },
+  { src: "assets/img/reviews/lash-serum-shot.webp", w: 720, h: 409, alt: "رسالة عميلة عن سيروم الرموش" },
+  { src: "assets/img/reviews/packaging-comments-shot.webp", w: 712, h: 371, alt: "تعليقات عميلات على التغليف" },
+  { src: "assets/img/reviews/lip-balm-shot.webp", w: 720, h: 342, alt: "رسالة عميلة عن مرطب الشفايف" },
+  { src: "assets/img/reviews/mishat-shot.webp", w: 722, h: 339, alt: "رسالة عميلة عن المشاط الملكي" },
+  { src: "assets/img/reviews/niacinamide-shot.webp", w: 720, h: 278, alt: "رسالة عميلة عن سيروم النياسيناميد" },
+  { src: "assets/img/reviews/eye-cream-shot.webp", w: 720, h: 256, alt: "رسالة عميلة عن كريم العين" },
+  { src: "assets/img/reviews/repeat-customer-shot.webp", w: 720, h: 160, alt: "رسالة عميلة بتعيد الطلب" }
+];

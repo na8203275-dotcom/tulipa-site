@@ -605,6 +605,61 @@
     }).join("");
   }
 
+  /* اسكرينات العميلات: شريط بيتسحب، وكل صورة تتكبر لما تتضغط. */
+  function renderReviewShots() {
+    var shots = window.TULIPA_REVIEW_SHOTS || [];
+    var wrap = $("#reviewShots");
+    if (!wrap) return;
+    if (!shots.length) { wrap.parentNode.hidden = true; return; }
+    wrap.innerHTML = shots.map(function (s, i) {
+      return '<button type="button" class="shot" data-i="' + i + '" aria-label="' + C.esc(s.alt) + '">' +
+        '<img src="' + s.src + '" width="' + s.w + '" height="' + s.h + '" alt="' + C.esc(s.alt) + '"' +
+        (i < 2 ? "" : ' loading="lazy"') + ' decoding="async">' +
+        "</button>";
+    }).join("");
+
+    var box = document.getElementById("shotBox");
+    if (!box) {
+      box = document.createElement("div");
+      box.className = "lightbox";
+      box.id = "shotBox";
+      box.setAttribute("role", "dialog");
+      box.setAttribute("aria-modal", "true");
+      box.setAttribute("aria-label", "صورة مكبرة");
+      box.innerHTML = '<button type="button" class="lightbox-close" aria-label="إغلاق">&#215;</button><img alt="">';
+      document.body.appendChild(box);
+    }
+    var big = box.querySelector("img");
+    var lastFocus = null;
+
+    function close() {
+      if (!box.classList.contains("is-open")) return;
+      box.classList.remove("is-open");
+      document.body.classList.remove("no-scroll");
+      big.removeAttribute("src");
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    function open(i, trigger) {
+      var s = shots[i];
+      if (!s) return;
+      lastFocus = trigger || null;
+      big.src = s.src;
+      big.alt = s.alt;
+      box.classList.add("is-open");
+      document.body.classList.add("no-scroll");
+    }
+
+    wrap.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest(".shot") : null;
+      if (!b) return;
+      open(parseInt(b.getAttribute("data-i"), 10), b);
+    });
+    box.addEventListener("click", close);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" || e.key === "Esc") close();
+    });
+  }
+
   function renderContact() {
     var link = C.waLink("مساء الخير، عندي سؤال عن منتجات توليبا.");
     var waBtn = $("#waBtn"), hdr = $("#headerWa");
@@ -770,6 +825,7 @@
     renderCart();
     renderFaq();
     renderReviews();
+    renderReviewShots();
     renderContact();
 
     var gov = $("#fGov");

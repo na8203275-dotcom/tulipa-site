@@ -475,6 +475,75 @@ p { margin: 0; }
   margin: 0;
 }
 .reviews-note { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+/* ---------------- اسكرينات العميلات ---------------- */
+.shots-wrap { margin: 14px 0 18px; }
+.shots {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px 2px 12px;
+  scrollbar-width: none;
+}
+.shots::-webkit-scrollbar { display: none; }
+.shot {
+  flex: 0 0 auto;
+  width: 272px;
+  margin: 0;
+  padding: 5px;
+  border: 1px solid #F1D6DC;
+  border-radius: 16px;
+  background: #FFF7F4;
+  box-shadow: 0 3px 10px rgba(122, 62, 82, .10);
+  cursor: zoom-in;
+  scroll-snap-align: start;
+  line-height: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.shot img { display: block; width: 100%; height: auto; border-radius: 11px; }
+.shot:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.shots-hint { font-size: 12px; color: var(--muted); margin-top: 2px; text-align: center; }
+@media (min-width: 640px) { .shot { width: 300px; } }
+
+/* ---------------- تكبير الصورة ---------------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  background: rgba(32, 20, 26, .93);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease;
+}
+.lightbox.is-open { opacity: 1; pointer-events: auto; }
+.lightbox img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .45);
+}
+.lightbox-close {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .94);
+  color: #6B3B4A;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
 .pp-reviews { margin-top: 22px; }
 .pp-reviews h2 {
   font-size: 15px;
