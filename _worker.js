@@ -134,35 +134,75 @@ async function handleOrder(request, env) {
   return json({ ok: true, id, created_at: now.iso, send: send.ok ? "sent" : "pending" });
 }
 
-/* ---------------- الإرسال (هيتوصل بعد ما ندى تختار الطريقة) ---------------- */
+/* ---------------- الإرسال على واتساب (CallMeBot) ----------------
+   المفتاح في إعدادات الصفحة (WA_KEY) مش في الملفات العامة.
+   من غير مفتاح، الطلب بيتسجل ويفضل مستني — مش بيضيع. */
+const WA_ENDPOINT = "https://api.callmebot.com/whatsapp.php";
+
+function waReady(env) {
+  return !!(env && env.WA_KEY && env.WA_TO);
+}
+
 async function trySend(env, id) {
   const row = await env.DB.prepare("SELECT * FROM orders WHERE id = ?").bind(id).first();
   if (!row) return { ok: false, error: "not_found" };
 
   const attempts = (row.attempts || 0) + 1;
-  const sender = env.WA_SENDER; // لسه فاضي
-  if (!sender || !env.WA_KEY) {
+
+  if (!waReady(env)) {
     await env.DB.prepare(
       "UPDATE orders SET send_status = 'pending', send_error = ?, attempts = ? WHERE id = ?"
     ).bind("sender_not_configured", attempts, id).run();
     return { ok: false, error: "sender_not_configured" };
   }
 
+  const text = clip(orderText(row), 900);
+  const url = WA_ENDPOINT +
+    "?phone=" + encodeURIComponent(env.WA_TO) +
+    "&text=" + encodeURIComponent(text) +
+    "&apikey=" + encodeURIComponent(env.WA_KEY);
+
   try {
-    const text = orderText(row);
-    const res = await fetch(sender + "?phone=" + encodeURIComponent(env.WA_TO || "") +
-      "&text=" + encodeURIComponent(text) + "&apikey=" + encodeURIComponent(env.WA_KEY));
-    if (!res.ok) throw new Error("http_" + res.status);
+    const res = await fetch(url, { method: "GET", headers: { accept: "text/html,text/plain,*/*" } });
+    const body = (await res.text()).slice(0, 800);
+
+    /* CallMeBot بيرجع 200 حتى وهو رافض، فالرد نفسه هو اللي بيقول. */
+    const queued = /queued/i.test(body);
+    const problem = /error|not sent|0 messages left|limit of/i.test(body);
+
+    if (res.ok && queued && !problem) {
+      await env.DB.prepare(
+        "UPDATE orders SET send_status = 'sent', send_error = NULL, attempts = ?, sent_at = ? WHERE id = ?"
+      ).bind(attempts, cairoNow().iso, id).run();
+      return { ok: true };
+    }
+
+    const reason = !res.ok ? "http_" + res.status : (problem ? cleanBody(body) : "no_confirmation");
     await env.DB.prepare(
-      "UPDATE orders SET send_status = 'sent', send_error = NULL, attempts = ?, sent_at = ? WHERE id = ?"
-    ).bind(attempts, cairoNow().iso, id).run();
-    return { ok: true };
+      "UPDATE orders SET send_status = 'failed', send_error = ?, attempts = ? WHERE id = ?"
+    ).bind(reason.slice(0, 300), attempts, id).run();
+    return { ok: false, error: "send_failed" };
   } catch (e) {
     await env.DB.prepare(
       "UPDATE orders SET send_status = 'failed', send_error = ?, attempts = ? WHERE id = ?"
-    ).bind(String(e && e.message || e).slice(0, 300), attempts, id).run();
+    ).bind(("network: " + String(e && e.message || e)).slice(0, 300), attempts, id).run();
     return { ok: false, error: "send_failed" };
   }
+}
+
+function clip(s, max) {
+  const t = String(s || "");
+  return t.length <= max ? t : t.slice(0, max - 1) + "…";
+}
+
+function cleanBody(html) {
+  const txt = String(html || "")
+    .replace(/<br\s*\/?>/gi, " ")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  const m = txt.match(/ERROR:?[^.]*/i);
+  return (m ? m[0] : txt).trim();
 }
 
 function orderText(row) {
@@ -223,6 +263,9 @@ function egpFmt(p) {
 function errAr(code) {
   const c = String(code || "");
   if (c === "sender_not_configured") return "الإرسال لسه مش متظبط";
+  if (/limit of|messages per/i.test(c)) return "حد الرسايل اتعدى دلوقتي، جربي تاني بعد شوية";
+  if (/0 messages left|subscribe/i.test(c)) return "رصيد الرسايل خلص";
+  if (/no_confirmation|http_5/i.test(c)) return "خدمة الإرسال مردّتش";
   if (/^http_/.test(c)) return "خدمة الإرسال رفضت الرسالة";
   if (c === "send_failed") return "الإرسال فشل";
   if (!c) return "";
