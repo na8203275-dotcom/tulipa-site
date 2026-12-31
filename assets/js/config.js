@@ -48,14 +48,14 @@ window.TULIPA = {
   shipping: {
     flat: 60,             /* سعر الشحن — رقم مؤقت، غيّريه */
     freeOver: 800,        /* الشحن مجاني فوق كام — مؤقت */
-    estimate: "٧–١٠ أيام",
+    estimate: "7–10 أيام",
     note: "بنشحن لكل محافظات مصر"
   },
 
   discounts: {
     /* أكواد الخصم. كل كود: percent أو fixed */
     codes: [
-      { code: "TULIPA10", type: "percent", value: 10, minSubtotal: 0, label: "خصم ١٠٪" }
+      { code: "TULIPA10", type: "percent", value: 10, minSubtotal: 0, label: "خصم 10٪" }
     ],
     /* خصم أوتوماتيك على عدد القطع */
     quantity: [
@@ -75,7 +75,7 @@ window.TULIPA = {
   faq: [
     {
       q: "بتشحنوا فين؟",
-      a: "بنشحن لكل محافظات مصر، والتوصيل بياخد ٧–١٠ أيام."
+      a: "بنشحن لكل محافظات مصر، والتوصيل بياخد 7–10 أيام."
     },
     {
       q: "أطلب إزاي؟",
