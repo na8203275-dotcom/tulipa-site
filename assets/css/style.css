@@ -777,7 +777,7 @@ p { margin: 0; }
   .hero-mark { width: 64px; height: 64px; }
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .card-title { font-size: 14.5px; }
-  .why-grid { grid-template-columns: repeat(3, 1fr); }
+  .why-grid { grid-template-columns: repeat(2, 1fr); }
   .reviews-grid { grid-template-columns: repeat(3, 1fr); }
   .strip-item { font-size: 12.5px; padding: 16px 10px; }
   .strip-item b { font-size: 13px; }
