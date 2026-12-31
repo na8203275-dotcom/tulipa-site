@@ -280,7 +280,33 @@
     return num(rule.value);
   }
 
-  function totals(rows, enteredCode) {
+  /* ---------------- الشحن ----------------
+     مصدر واحد لسعر الشحن: السطر اللي تحت خانة المحافظة
+     والإجمالي في السلة الاتنين بيقروا من هنا. */
+  function shipBase(gov) {
+    var ship = T.shipping || {};
+    var by = ship.byGov || {};
+    var v = (gov && by[gov] != null) ? by[gov] : ship.flat;
+    return num(v);
+  }
+
+  function shippingFor(gov, subtotal) {
+    var ship = T.shipping || {};
+    var base = shipBase(gov);
+    var freeOver = ship.freeOver == null ? Infinity : num(ship.freeOver);
+    var sub = num(subtotal);
+    var free = sub > 0 && isFinite(freeOver) && sub >= freeOver;
+    var gap = (sub > 0 && isFinite(freeOver)) ? Math.max(0, freeOver - sub) : 0;
+    return {
+      base: base,
+      cost: free ? 0 : base,
+      free: free,
+      freeOver: freeOver,
+      gap: gap
+    };
+  }
+
+  function totals(rows, enteredCode, gov) {
     rows = rows || lines();
     var subtotal = rows.reduce(function (s, l) { return s + l.price * l.qty; }, 0);
     var itemCount = rows.reduce(function (s, l) { return s + l.qty; }, 0);
@@ -313,18 +339,12 @@
       }
     }
 
-    var ship = T.shipping || {};
-    var flat = num(ship.flat);
-    var freeOver = ship.freeOver == null ? Infinity : num(ship.freeOver);
+    var sf = shippingFor(gov, subtotal);
     var shipping = 0;
     var freeShipGap = 0;
     if (subtotal > 0) {
-      if (subtotal >= freeOver) {
-        shipping = 0;
-      } else {
-        shipping = flat;
-        freeShipGap = freeOver - subtotal;
-      }
+      shipping = sf.cost;
+      freeShipGap = sf.gap;
     }
 
     var discount = Math.min(best.amount, subtotal);
@@ -409,13 +429,19 @@
   }
 
   /* ---------------- محافظات ---------------- */
-  var GOVERNORATES = [
-    "القاهرة", "الجيزة", "الإسكندرية", "القليوبية", "الدقهلية", "الشرقية",
-    "الغربية", "المنوفية", "البحيرة", "كفر الشيخ", "دمياط", "بورسعيد",
-    "الإسماعيلية", "السويس", "شمال سيناء", "جنوب سيناء", "بني سويف", "الفيوم",
-    "المنيا", "أسيوط", "سوهاج", "قنا", "الأقصر", "أسوان", "البحر الأحمر",
-    "الوادي الجديد", "مطروح"
-  ];
+  /* القايمة بتتولد من جدول الأسعار نفسه، عشان مفيش محافظة تظهر
+     من غير سعر ولا سعر يفضل من غير محافظة. */
+  var GOVERNORATES = (function () {
+    var by = (T.shipping && T.shipping.byGov) || {};
+    var list = Object.keys(by);
+    return list.length ? list : [
+      "القاهرة", "الجيزة", "الإسكندرية", "القليوبية", "الدقهلية", "الشرقية",
+      "الغربية", "المنوفية", "البحيرة", "كفر الشيخ", "دمياط", "بورسعيد",
+      "الإسماعيلية", "السويس", "شمال سيناء", "جنوب سيناء", "بني سويف", "الفيوم",
+      "المنيا", "أسيوط", "سوهاج", "قنا", "الأقصر", "أسوان", "البحر الأحمر",
+      "الوادي الجديد", "مرسى مطروح"
+    ];
+  })();
 
   window.TulipaCore = {
     KEYS: KEYS,
@@ -448,6 +474,8 @@
     cartCount: cartCount,
     lines: lines,
     totals: totals,
+    shipBase: shipBase,
+    shippingFor: shippingFor,
     findCode: findCode,
     orderId: orderId,
     orderText: orderText,

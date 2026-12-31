@@ -285,9 +285,39 @@
   }
 
   /* ---------------- السلة ---------------- */
+  function currentGov() {
+    var el = $("#fGov");
+    return el ? el.value : "";
+  }
+
+  /* السطر الرفيع تحت خانة المحافظة: سعر شحن المحافظة المختارة.
+     بياخد الرقم من نفس دالة الشحن اللي الإجمالي بيستخدمها. */
+  function renderShipLine() {
+    var el = $("#shipLine");
+    if (!el) return;
+    var gov = currentGov();
+    if (!gov) {
+      el.textContent = "";
+      el.hidden = true;
+      return;
+    }
+    var sub = C.totals(C.lines(), state.code, gov).subtotal;
+    var sf = C.shippingFor(gov, sub);
+    var txt;
+    if (sf.cost === 0) {
+      txt = "الشحن مجاني على الطلب ده";
+    } else if (isFinite(sf.freeOver) && sf.freeOver > 0) {
+      txt = "الشحن " + C.fmt(sf.base) + " · مجاني فوق " + C.fmt(sf.freeOver);
+    } else {
+      txt = "الشحن " + C.fmt(sf.base);
+    }
+    el.textContent = txt;
+    el.hidden = false;
+  }
+
   function renderCart() {
     var rows = C.lines();
-    var t = C.totals(rows, state.code);
+    var t = C.totals(rows, state.code, currentGov());
 
     var count = C.cartCount();
     var badge = $("#cartCount");
@@ -368,6 +398,8 @@
     }
     var input = $("#promoInput");
     if (input && document.activeElement !== input) input.value = state.code || "";
+
+    renderShipLine();
   }
 
   /* ---------------- خطوات الطلب ---------------- */
@@ -416,8 +448,8 @@
 
   function renderConfirm() {
     var rows = C.lines();
-    var t = C.totals(rows, state.code);
     var c = customerFromForm();
+    var t = C.totals(rows, state.code, c.gov);
     var box = $("#confirmBody");
     if (!box) return;
     box.innerHTML =
@@ -451,7 +483,7 @@
     var rows = C.lines();
     if (!rows.length) { goStep("cart"); return; }
 
-    var t = C.totals(rows, state.code);
+    var t = C.totals(rows, state.code, c.gov);
     var order = { id: C.orderId(), customer: c, rows: rows, totals: t };
     var text = C.orderText(order);
     state.lastOrder = { order: order, text: text };
@@ -661,6 +693,15 @@
       });
     }
 
+    var govSel = $("#fGov");
+    if (govSel) {
+      govSel.addEventListener("change", function () {
+        renderShipLine();
+        renderCart();
+        if (state.step === "confirm") renderConfirm();
+      });
+    }
+
     var confirmForm = $("#confirmForm");
     if (confirmForm) {
       confirmForm.addEventListener("submit", function (e) { e.preventDefault(); submitOrder(); });
@@ -706,6 +747,7 @@
       if ($("#fAddress")) $("#fAddress").value = saved.address || "";
     }
     bind();
+    renderShipLine();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
