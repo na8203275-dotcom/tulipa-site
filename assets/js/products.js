@@ -268,15 +268,29 @@ window.TULIPA_PRODUCTS = [
   },
   {
     id: "mishat-malaki",
-    name: "مشاط ملكي",
+    name: "مشاط ملكي 100 جم",
     cat: "الحمام المغربي",
-    price: null,
+    price: 235,
     oldPrice: null,
     stock: null,
     tag: "",
     desc: "",
     status: "published",
     /* البرطمان البرتقان هو صورة الغلاف، وبعده بولة المعجون البرتقان اللي مكتوب عليها «مشاط» */
+    images: ["assets/img/products/mishat-malaki-1.jpg", "assets/img/products/henna-paste-2.webp"],
+    variants: []
+},
+  {
+    /* نفس المشاط بالحجم الكبير */
+    id: "mishat-malaki-150",
+    name: "مشاط ملكي 150 جم",
+    cat: "الحمام المغربي",
+    price: 310,
+    oldPrice: null,
+    stock: null,
+    tag: "",
+    desc: "",
+    status: "published",
     images: ["assets/img/products/mishat-malaki-1.jpg", "assets/img/products/henna-paste-2.webp"],
     variants: []
   },
