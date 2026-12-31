@@ -148,6 +148,7 @@ window.TULIPA_REVIEW_SHOTS = [
   { src: "assets/img/reviews/lash-serum-shot.webp", w: 720, h: 409, alt: "رسالة عميلة عن سيروم الرموش" },
   { src: "assets/img/reviews/packaging-comments-shot.webp", w: 712, h: 371, alt: "تعليقات عميلات على التغليف" },
   { src: "assets/img/reviews/lip-balm-shot.webp", w: 720, h: 342, alt: "رسالة عميلة عن مرطب الشفايف" },
+  { src: "assets/img/reviews/bonnet-shot.webp", w: 620, h: 290, alt: "رسالة عميلة عن بونيه الساتان" },
   { src: "assets/img/reviews/mishat-shot.webp", w: 722, h: 339, alt: "رسالة عميلة عن المشاط الملكي" },
   { src: "assets/img/reviews/niacinamide-shot.webp", w: 720, h: 278, alt: "رسالة عميلة عن سيروم النياسيناميد" },
   { src: "assets/img/reviews/eye-cream-shot.webp", w: 720, h: 256, alt: "رسالة عميلة عن كريم العين" },
