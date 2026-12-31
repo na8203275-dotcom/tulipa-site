@@ -63,7 +63,7 @@ window.TULIPA_PRODUCTS = [
   /* ---------- مسودات: محتاجة سعر (وبعضها اسم) ---------- */
   {
     id: "niacinamide",
-    name: "سيروم نياسيناميد ٣٥ مل",
+    name: "سيروم نياسيناميد 35 مل",
     cat: "سيرومات",
     price: null,
     oldPrice: null,
@@ -76,7 +76,7 @@ window.TULIPA_PRODUCTS = [
   },
   {
     id: "vc-arbutin",
-    name: "سيروم فيتامين سي وألفا أربوتين ٣٥ مل",
+    name: "سيروم فيتامين سي وألفا أربوتين 35 مل",
     cat: "سيرومات",
     price: null,
     oldPrice: null,
@@ -89,7 +89,7 @@ window.TULIPA_PRODUCTS = [
   },
   {
     id: "lash-serum",
-    name: "سيروم الرموش ١٠ مل",
+    name: "سيروم الرموش",
     cat: "سيرومات",
     price: null,
     oldPrice: null,
@@ -107,7 +107,7 @@ window.TULIPA_PRODUCTS = [
   },
   {
     id: "nail-serum",
-    name: "سيروم الأظافر ٥ مل",
+    name: "سيروم الأظافر 5 مل",
     cat: "سيرومات",
     price: null,
     oldPrice: null,
@@ -168,7 +168,7 @@ window.TULIPA_PRODUCTS = [
   },
   {
     id: "aloe-gel",
-    name: "جل ألوفيرا ٢٥٠ مل",
+    name: "جل ألوفيرا 250 مل",
     cat: "كريمات",
     price: null,
     oldPrice: null,
