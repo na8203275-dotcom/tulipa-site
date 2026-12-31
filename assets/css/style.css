@@ -900,3 +900,5 @@ p { margin: 0; }
 .pp-list { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .pp-list li { font-size: 13.5px; line-height: 1.7; color: var(--text); display: flex; gap: 8px; align-items: flex-start; background: none; border: 0; padding: 0; border-radius: 0; }
 .pp-list li::before { content: ""; flex: 0 0 auto; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-top: 8px; }
+.pp-list li.pp-list-group { font-size: 12px; font-weight: 700; color: var(--primary); margin-top: 6px; }
+.pp-list li.pp-list-group::before { display: none; }

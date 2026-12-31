@@ -53,7 +53,11 @@
 
   var blocksHtml = blocks.map(function (b, i) {
     var listHtml = (b.list && b.list.length)
-      ? '<ul class="pp-list">' + b.list.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>"
+      ? '<ul class="pp-list">' + b.list.map(function (x) {
+          return (x && typeof x === "object" && x.group)
+            ? '<li class="pp-list-group">' + esc(x.group) + "</li>"
+            : "<li>" + esc(x) + "</li>";
+        }).join("") + "</ul>"
       : "";
     return '<li><h2><span class="pp-num">' + (i + 1) + "</span> " + esc(b.title) + "</h2><p>" + esc(b.text) + "</p>" + listHtml + "</li>";
   }).join("");
