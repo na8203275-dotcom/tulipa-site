@@ -384,7 +384,8 @@
     out.push("");
     out.push("الطلب:");
     order.rows.forEach(function (l) {
-      out.push("• " + l.name + " × " + l.qty + " = " + fmt(l.price * l.qty));
+      out.push("• " + l.name + " × " + l.qty + " = " + fmt(l.price * l.qty) +
+        (l.qty > 1 ? " (" + fmt(l.price) + " للواحدة)" : ""));
     });
     out.push("");
     out.push("المجموع: " + fmt(t.subtotal));
