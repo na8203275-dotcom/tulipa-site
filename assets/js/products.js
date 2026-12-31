@@ -65,11 +65,11 @@ window.TULIPA_PRODUCTS = [
     id: "niacinamide",
     name: "سيروم نياسيناميد 35 مل",
     cat: "سيرومات",
-    price: null,
+    price: 265,
     oldPrice: null,
     stock: null,
     tag: "",
-    desc: "لتوحيد لون البشرة وتقليل مظهر المسام",
+    desc: "لتحسين ملمس الجلد وشكل المسام",
     status: "published",
     images: ["assets/img/products/niacinamide-1.webp"],
     variants: []
