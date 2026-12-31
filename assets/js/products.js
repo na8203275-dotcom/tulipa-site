@@ -78,7 +78,7 @@ window.TULIPA_PRODUCTS = [
     id: "vc-arbutin",
     name: "سيروم فيتامين سي وألفا أربوتين 35 مل",
     cat: "سيرومات",
-    price: null,
+    price: 290,
     oldPrice: null,
     stock: null,
     tag: "",
