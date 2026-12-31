@@ -107,7 +107,7 @@ window.TULIPA_PRODUCTS = [
     id: "nail-serum",
     name: "سيروم الأظافر 5 مل",
     cat: "سيرومات",
-    price: null,
+    price: 135,
     oldPrice: null,
     stock: null,
     tag: "",
