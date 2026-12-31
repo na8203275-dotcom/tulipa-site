@@ -121,7 +121,7 @@ window.TULIPA_PRODUCTS = [
     id: "lip-balm",
     name: "ليب بالم",
     cat: "شفايف",
-    price: null,
+    price: 85,
     oldPrice: null,
     stock: null,
     tag: "",
