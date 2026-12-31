@@ -212,9 +212,13 @@ window.TULIPA_PRODUCTS = [
   {
     /* السدر: معجون جاهز وبودرة، منتج واحد بشكلين */
     id: "sidr",
-    name: "السدر 100 جم",
+    name: "السدر",
     cat: "الحمام المغربي",
     price: 175,
+    sizes: [
+      { id: "100", label: "100 جم", price: 175 },
+      { id: "250", label: "250 جم", price: 310 }
+    ],
     oldPrice: null,
     stock: null,
     tag: "",
@@ -225,24 +229,14 @@ window.TULIPA_PRODUCTS = [
     variants: []
 },
   {
-    /* نفس السدر بالحجم الكبير */
-    id: "sidr-250",
-    name: "السدر 250 جم",
-    cat: "الحمام المغربي",
-    price: 310,
-    oldPrice: null,
-    stock: null,
-    tag: "",
-    desc: "بيجيلك بشكلين: بودرة بتخلطيها بنفسك، أو معجون جاهز للاستخدام على طول.",
-    status: "published",
-    images: ["assets/img/products/sidr-paste-1.jpg", "assets/img/products/henna-paste-3.jpg"],
-    variants: []
-  },
-  {
     id: "henna-paste",
-    name: "معجون الحنة 100 جم",
+    name: "معجون الحنة",
     cat: "الحمام المغربي",
     price: 140,
+    sizes: [
+      { id: "100", label: "100 جم", price: 140 },
+      { id: "250", label: "250 جم", price: 260 }
+    ],
     oldPrice: null,
     stock: null,
     tag: "",
@@ -253,24 +247,14 @@ window.TULIPA_PRODUCTS = [
     variants: []
   },
   {
-    /* نفس الحنة بالحجم الكبير */
-    id: "henna-paste-250",
-    name: "معجون الحنة 250 جم",
-    cat: "الحمام المغربي",
-    price: 260,
-    oldPrice: null,
-    stock: null,
-    tag: "",
-    desc: "معجون حنة جاهز في برطمان.",
-    status: "published",
-    images: ["assets/img/products/henna-paste-1.jpg"],
-    variants: []
-  },
-  {
     id: "mishat-malaki",
-    name: "مشاط ملكي 100 جم",
+    name: "مشاط ملكي",
     cat: "الحمام المغربي",
     price: 235,
+    sizes: [
+      { id: "100", label: "100 جم", price: 235 },
+      { id: "150", label: "150 جم", price: 310 }
+    ],
     oldPrice: null,
     stock: null,
     tag: "",
@@ -280,42 +264,18 @@ window.TULIPA_PRODUCTS = [
     images: ["assets/img/products/mishat-malaki-1.jpg", "assets/img/products/henna-paste-2.webp"],
     variants: []
 },
-  {
-    /* نفس المشاط بالحجم الكبير */
-    id: "mishat-malaki-150",
-    name: "مشاط ملكي 150 جم",
-    cat: "الحمام المغربي",
-    price: 310,
-    oldPrice: null,
-    stock: null,
-    tag: "",
-    desc: "",
-    status: "published",
-    images: ["assets/img/products/mishat-malaki-1.jpg", "assets/img/products/henna-paste-2.webp"],
-    variants: []
-  },
 
   /* ---------- الغسول الزيتي: حجمين، والصورة لسه ---------- */
   {
     /* الصورة مؤقتة لحد ما ندى ترفع صور الغسول */
-    id: "cleansing-oil-20",
-    name: "الغسول الزيتي 20 مل",
+    id: "cleansing-oil",
+    name: "الغسول الزيتي",
     cat: "غسول",
     price: 145,
-    oldPrice: null,
-    stock: null,
-    tag: "",
-    desc: "تنضيف البشرة من بقايا الميكب والصن سكرين",
-    status: "published",
-    images: ["assets/img/products/coming-soon.svg"],
-    variants: []
-  },
-  {
-    /* الصورة مؤقتة لحد ما ندى ترفع صور الغسول */
-    id: "cleansing-oil-50",
-    name: "الغسول الزيتي 50 مل",
-    cat: "غسول",
-    price: 230,
+    sizes: [
+      { id: "20", label: "20 مل", price: 145 },
+      { id: "50", label: "50 مل", price: 230 }
+    ],
     oldPrice: null,
     stock: null,
     tag: "",

@@ -121,16 +121,18 @@
 
   function cardHtml(p) {
     var hasVar = p.variants && p.variants.length;
+    var hasSize = p.sizes && p.sizes.length;
     var inCart = C.qtyOf(p.id, "");
-    var priceHtml = p.price == null
+    var base = C.basePrice(p);
+    var priceHtml = base == null
       ? '<span class="price price-soon">السعر قريباً</span>'
-      : '<span class="price">' + C.fmt(p.price) + "</span>" +
+      : '<span class="price">' + (hasSize ? '<i class="price-from">من </i>' : "") + C.fmt(base) + "</span>" +
         (p.oldPrice ? '<span class="price-old">' + C.fmt(p.oldPrice) + "</span>" : "");
 
     var action = "";
-    if (p.price == null) {
+    if (base == null) {
       action = "";
-    } else if (hasVar) {
+    } else if (hasVar || hasSize) {
       action = '<button class="quick-add" type="button" data-open="' + C.esc(p.id) + '" aria-label="اختاري اللون">+</button>';
     } else if (inCart) {
       action = '<span class="qty-pill">' +
@@ -168,6 +170,7 @@
     state.openProduct = p;
     state.openQty = 1;
     state.openVariant = (p.variants && p.variants.length) ? p.variants[0].id : "";
+    state.openSize = (p.sizes && p.sizes.length) ? p.sizes[0].id : "";
     state.galleryIndex = 0;
     renderProductSheet();
     openSheet($("#productSheet"));
@@ -196,6 +199,14 @@
           : "")
       : '<div class="gallery gallery-empty">مفيش صورة للمنتج ده لسه</div>';
 
+    var sizeHtml = hasSize
+      ? '<div class="sizes"><span class="swatch-label">الحجم: <b>' + C.esc((C.sizeOf(p, state.openSize) || {}).label || "") + "</b></span>" +
+        '<div class="size-row">' + p.sizes.map(function (x) {
+          return '<button class="size-chip' + (x.id === state.openSize ? " is-active" : "") + '" type="button" data-size="' + C.esc(x.id) + '">' +
+            C.esc(x.label) + ' <b>' + C.fmt(x.price) + "</b></button>";
+        }).join("") + "</div></div>"
+      : "";
+
     var swatchHtml = (p.variants && p.variants.length)
       ? '<div class="swatches"><span class="swatch-label">اللون: <b>' + C.esc(v ? v.label : "") + "</b></span>" +
         '<div class="swatch-row">' + p.variants.map(function (x) {
@@ -203,9 +214,11 @@
         }).join("") + "</div></div>"
       : "";
 
-    var priceHtml = p.price == null
+    var hasSize = p.sizes && p.sizes.length;
+    var curPrice = C.priceOf(p, state.openSize);
+    var priceHtml = curPrice == null
       ? '<p class="sheet-price price-soon">السعر قريباً</p>'
-      : '<p class="sheet-price">' + C.fmt(p.price) +
+      : '<p class="sheet-price">' + C.fmt(curPrice) +
         (p.oldPrice ? ' <span class="price-old">' + C.fmt(p.oldPrice) + "</span>" : "") + "</p>";
 
     var cta = p.price == null
@@ -223,6 +236,7 @@
       "<h2>" + C.esc(p.name) + "</h2>" +
       (p.desc ? '<p class="sheet-desc">' + C.esc(p.desc) + "</p>" : "") +
       priceHtml +
+      sizeHtml +
       swatchHtml +
       (p.price == null
         ? ""
@@ -578,7 +592,7 @@
   /* ---------------- الأحداث ---------------- */
   function bind() {
     document.addEventListener("click", function (e) {
-      var t = e.target.closest("[data-add],[data-inc],[data-dec],[data-open],[data-cat],[data-cart-inc],[data-cart-dec],[data-cart-del],[data-step],[data-close-cart],[data-add-sheet],[data-pqty],[data-copy-order],[data-apply-code],[data-variant],[data-thumb]");
+      var t = e.target.closest("[data-add],[data-inc],[data-dec],[data-open],[data-cat],[data-cart-inc],[data-cart-dec],[data-cart-del],[data-step],[data-close-cart],[data-add-sheet],[data-pqty],[data-copy-order],[data-apply-code],[data-variant],[data-size],[data-thumb]");
 
       if (e.target.closest("[data-close-sheet]") || e.target.id === "scrim") { closeSheets(); return; }
       if (e.target.closest("#cartBtn") || e.target.closest("#cartBarBtn")) { openCart("cart"); return; }
@@ -600,11 +614,12 @@
       if (d.cartDec) { var kb = C.parseKey(d.cartDec); C.setQty(kb.id, C.qtyOf(kb.id, kb.variant) - 1, kb.variant); return; }
       if (d.cartDel) { var kc = C.parseKey(d.cartDel); C.removeFromCart(kc.id, kc.variant); return; }
       if (d.variant !== undefined) { state.openVariant = d.variant; state.galleryIndex = 0; renderProductSheet(); return; }
+      if (d.size !== undefined) { state.openSize = d.size; renderProductSheet(); return; }
       if (d.thumb !== undefined) { scrollToSlide(parseInt(d.thumb, 10) || 0); return; }
       if (d.step) { goStep(d.step); return; }
       if (d.closeCart !== undefined) { closeSheets(); return; }
       if (d.addSheet) {
-        if (C.addToCart(d.addSheet, state.openQty, state.openVariant || "")) {
+        if (C.addToCart(d.addSheet, state.openQty, state.openVariant || state.openSize || "")) {
           closeSheets();
           toast("اتضاف للسلة ✓");
         }

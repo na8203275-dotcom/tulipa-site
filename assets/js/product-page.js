@@ -27,17 +27,19 @@
 
   var copy = COPY[p.id] || {};
   var imgs = C.gallery(p);
+  var sizes = (p.sizes && p.sizes.length) ? p.sizes : null;
+  var sizeId = sizes ? sizes[0].id : "";
 
-  var priceHtml = p.price == null
+  var priceHtml = C.priceOf(p, sizeId) == null
     ? '<span class="price price-soon">السعر قريباً</span>'
-    : '<span class="price">' + C.fmt(p.price) + "</span>" +
+    : '<span class="price" id="ppPrice">' + C.fmt(C.priceOf(p, sizeId)) + "</span>" +
       (p.oldPrice ? '<span class="price-old">' + C.fmt(p.oldPrice) + "</span>" : "");
 
-  var ctaHtml = p.price == null
+  var ctaHtml = C.priceOf(p, sizeId) == null
     ? '<a class="btn btn-ghost btn-block" href="index.html">السعر بيتحدد — كلميني من صفحة المنتجات</a>'
     : '<button class="btn btn-primary btn-block" type="button" id="ppAdd">ضيفي للسلة</button>';
 
-  var today = p.price == null
+  var today = C.priceOf(p, sizeId) == null
     ? "السعر لسه بيتحدد، فمفيش حاجة تدفعيها دلوقتي. ابعتيني على واتساب وأقولك السعر وميعاد الشحن قبل ما تطلبي."
     : "لو طلبتي النهاردة: الشحن بياخد " + (T.shipping.estimate || "") + " لكل محافظات مصر، وفوق " +
       C.fmt(T.shipping.freeOver) + " الشحن مجاني. وفيه كود خصم " + T.discounts.codes[0].code +
@@ -76,6 +78,13 @@
         (p.tag ? '<span class="pp-tag">' + esc(p.tag) + "</span>" : "") +
         '<h1 class="pp-title">' + esc(p.name) + "</h1>" +
         '<div class="pp-price">' + priceHtml + "</div>" +
+        (sizes
+          ? '<div class="sizes pp-sizes"><span class="swatch-label">الحجم: <b id="ppSizeLabel">' + esc(sizes[0].label) + "</b></span>" +
+            '<div class="size-row">' + sizes.map(function (x) {
+              return '<button class="size-chip' + (x.id === sizeId ? " is-active" : "") + '" type="button" data-size="' + esc(x.id) + '">' +
+                esc(x.label) + " <b>" + C.fmt(x.price) + "</b></button>";
+            }).join("") + "</div></div>"
+          : "") +
         ctaHtml +
       "</div>" +
       '<ol class="pp-blocks">' + blocksHtml + "</ol>" +
@@ -90,9 +99,22 @@
     });
   });
 
+  root.querySelectorAll("[data-size]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      sizeId = b.getAttribute("data-size");
+      var sz = C.sizeOf(p, sizeId);
+      root.querySelectorAll("[data-size]").forEach(function (x) { x.classList.remove("is-active"); });
+      b.classList.add("is-active");
+      var pr = document.getElementById("ppPrice");
+      if (pr && sz) pr.textContent = C.fmt(sz.price);
+      var lb = document.getElementById("ppSizeLabel");
+      if (lb && sz) lb.textContent = sz.label;
+    });
+  });
+
   var add = document.getElementById("ppAdd");
   if (add) add.addEventListener("click", function () {
-    C.addToCart(p.id, 1, "");
+    C.addToCart(p.id, 1, sizeId || "");
     add.textContent = "اتضاف للسلة ✓";
     setTimeout(function () { location.href = "index.html"; }, 600);
   });

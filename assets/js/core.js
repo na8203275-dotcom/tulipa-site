@@ -106,6 +106,32 @@
     return p.variants[0];
   }
 
+  /* الأحجام: المنتج ممكن يكون ليه أكتر من حجم، وكل حجم بسعره */
+  function sizeOf(p, id) {
+    if (!p || !p.sizes || !p.sizes.length) return null;
+    if (!id) return p.sizes[0];
+    for (var i = 0; i < p.sizes.length; i++) if (p.sizes[i].id === id) return p.sizes[i];
+    return p.sizes[0];
+  }
+
+  function priceOf(p, sizeId) {
+    if (!p) return null;
+    var sz = sizeOf(p, sizeId);
+    if (sz && sz.price != null) return num(sz.price);
+    return p.price == null ? null : num(p.price);
+  }
+
+  /* أقل سعر: اللي بيتعرض في الكارت على إنه "من" */
+  function basePrice(p) {
+    if (!p) return null;
+    if (p.sizes && p.sizes.length) {
+      var m = null;
+      p.sizes.forEach(function (x) { if (x.price != null && (m === null || x.price < m)) m = x.price; });
+      if (m !== null) return m;
+    }
+    return p.price == null ? null : num(p.price);
+  }
+
   /* صور المنتج: أول حاجة صور اللون المختار، وبعدها صور باقي الألوان،
      وبعدين صور المنتج العامة. كده كل صور المنتج بتظهر في المعرض مهما كان
      اللون اللي واقف عليه، ومفيش صورة بتتكرر. */
@@ -170,7 +196,7 @@
   function addToCart(id, qty, variant) {
     qty = Math.max(1, parseInt(qty, 10) || 1);
     var p = productById(id);
-    if (!p || p.price == null) return false;
+    if (!p || priceOf(p, variant) == null) return false;
     variant = variant || "";
     var k = keyOf(id, variant);
     var c = cart();
@@ -216,17 +242,20 @@
     cart().forEach(function (item) {
       var p = null;
       for (var i = 0; i < list.length; i++) if (list[i].id === item.id) p = list[i];
-      if (!p || p.price == null) return;
+      if (!p || priceOf(p, item.variant) == null) return;
       var v = variantOf(p, item.variant);
-      var label = v && v.label ? " — " + v.label : "";
+      var sz = sizeOf(p, item.variant);
+      var label = (p.variants && p.variants.length && v && v.label)
+        ? " — " + v.label
+        : (sz && sz.label ? " — " + sz.label : "");
       out.push({
         key: keyOf(p.id, item.variant),
         id: p.id,
         variant: item.variant || "",
-        variantLabel: v && v.label ? v.label : "",
+        variantLabel: (p.variants && p.variants.length && v && v.label) ? v.label : (sz && sz.label ? sz.label : ""),
         name: p.name + label,
         image: cover(p, item.variant),
-        price: num(p.price),
+        price: priceOf(p, item.variant),
         oldPrice: p.oldPrice == null ? null : num(p.oldPrice),
         qty: parseInt(item.qty, 10) || 1
       });
@@ -401,6 +430,9 @@
     isPublished: isPublished,
     productById: productById,
     variantOf: variantOf,
+    sizeOf: sizeOf,
+    priceOf: priceOf,
+    basePrice: basePrice,
     gallery: gallery,
     cover: cover,
     keyOf: keyOf,
