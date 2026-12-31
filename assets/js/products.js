@@ -111,7 +111,7 @@ window.TULIPA_PRODUCTS = [
     oldPrice: null,
     stock: null,
     tag: "",
-    desc: "قلم عناية بالأظافر",
+    desc: "زيوت طبيعية و7 أعشاب، لتقوية الأظافر",
     status: "published",
     images: ["assets/img/products/nail-serum-1.webp"],
     variants: []
