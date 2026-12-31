@@ -226,15 +226,29 @@ window.TULIPA_PRODUCTS = [
   },
   {
     id: "henna-paste",
-    name: "معجون الحنة",
+    name: "معجون الحنة 100 جم",
     cat: "الحمام المغربي",
-    price: null,
+    price: 140,
     oldPrice: null,
     stock: null,
     tag: "",
     desc: "معجون حنة جاهز في برطمان.",
     status: "published",
     /* صورة الحنة نفسها بس. صورة البولة البرتقان اللي مكتوب عليها «مشاط» بقت على مشاط ملكي، وصورة بودرة السدر بقت على السدر. */
+    images: ["assets/img/products/henna-paste-1.jpg"],
+    variants: []
+  },
+  {
+    /* نفس الحنة بالحجم الكبير */
+    id: "henna-paste-250",
+    name: "معجون الحنة 250 جم",
+    cat: "الحمام المغربي",
+    price: 260,
+    oldPrice: null,
+    stock: null,
+    tag: "",
+    desc: "معجون حنة جاهز في برطمان.",
+    status: "published",
     images: ["assets/img/products/henna-paste-1.jpg"],
     variants: []
   },
