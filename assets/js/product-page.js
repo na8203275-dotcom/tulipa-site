@@ -44,7 +44,7 @@
       " بخصم " + T.discounts.codes[0].value + "٪.";
 
   var blocks = [
-    { title: "إيه هو", text: copy.what || p.desc || "" },
+    { title: "إيه هو", text: copy.what || p.desc || "", list: copy.whatList || null },
     { title: "يناسب مين", text: copy.who || "" },
     { title: "مين يشهد له", text: copy.vouches || "" },
     { title: "لو مش عاجبك", text: copy.policy || "" },
@@ -52,7 +52,10 @@
   ].filter(function (b) { return b.text && String(b.text).trim(); });
 
   var blocksHtml = blocks.map(function (b, i) {
-    return '<li><h2><span class="pp-num">' + (i + 1) + "</span> " + esc(b.title) + "</h2><p>" + esc(b.text) + "</p></li>";
+    var listHtml = (b.list && b.list.length)
+      ? '<ul class="pp-list">' + b.list.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>"
+      : "";
+    return '<li><h2><span class="pp-num">' + (i + 1) + "</span> " + esc(b.title) + "</h2><p>" + esc(b.text) + "</p>" + listHtml + "</li>";
   }).join("");
 
   var thumbs = imgs.length > 1

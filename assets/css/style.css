@@ -889,11 +889,14 @@ p { margin: 0; }
 .pp-title { font-family: 'Tajawal', 'Cairo', sans-serif; font-size: 24px; line-height: 1.4; margin: 0 0 8px; }
 .pp-price { font-size: 20px; font-weight: 700; margin-bottom: 12px; display: flex; gap: 8px; align-items: baseline; }
 .pp-blocks { list-style: none; padding: 0; margin: 22px 0 40px; display: grid; gap: 12px; }
-.pp-blocks li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.pp-blocks > li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
 .pp-blocks h2 { font-size: 15px; margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
 .pp-num { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--bg); color: var(--primary); font-size: 12px; }
 .pp-blocks p { margin: 0; font-size: 14px; line-height: 1.8; color: var(--text); }
-.pp-blocks li.pp-todo { background: repeating-linear-gradient(45deg, #fff, #fff 8px, #FBF6EE 8px, #FBF6EE 16px); border: 1.5px dashed var(--accent); }
-.pp-blocks li.pp-todo h2 { color: var(--primary-dark); }
+.pp-blocks > li.pp-todo { background: repeating-linear-gradient(45deg, #fff, #fff 8px, #FBF6EE 8px, #FBF6EE 16px); border: 1.5px dashed var(--accent); }
+.pp-blocks > li.pp-todo h2 { color: var(--primary-dark); }
 .pp-todo-note { font-size: 13px; color: var(--muted); }
 .pp-empty { text-align: center; padding: 50px 0; }
+.pp-list { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.pp-list li { font-size: 13.5px; line-height: 1.7; color: var(--text); display: flex; gap: 8px; align-items: flex-start; background: none; border: 0; padding: 0; border-radius: 0; }
+.pp-list li::before { content: ""; flex: 0 0 auto; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-top: 8px; }
