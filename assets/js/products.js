@@ -50,7 +50,7 @@ window.TULIPA_PRODUCTS = [
     id: "alpha-glow",
     name: "ألفا جلو",
     cat: "سيرومات",
-    price: 280,
+    price: 290,
     oldPrice: null,
     stock: null,
     tag: "بيسيب لمعة صحية",
