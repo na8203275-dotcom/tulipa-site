@@ -53,7 +53,7 @@ window.TULIPA_PRODUCTS = [
     price: 290,
     oldPrice: null,
     stock: null,
-    tag: "بيسيب لمعة صحية",
+    tag: "الأكثر مبيعًا",
     desc: "بشرة أنعم وملمس أصفى مع الاستخدام المنتظم",
     status: "published",
     images: ["assets/img/products/alpha-glow-1.webp"],
