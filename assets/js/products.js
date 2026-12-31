@@ -36,7 +36,7 @@ window.TULIPA_PRODUCTS = [
     price: 280,
     oldPrice: null,
     stock: null,
-    tag: "",
+    tag: "الأكثر مبيعًا",
     desc: "ترطيب للمنطقة الحساسة حول العين",
     status: "published",
     images: [
