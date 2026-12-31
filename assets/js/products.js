@@ -212,15 +212,29 @@ window.TULIPA_PRODUCTS = [
   {
     /* السدر: معجون جاهز وبودرة، منتج واحد بشكلين */
     id: "sidr",
-    name: "السدر",
+    name: "السدر 100 جم",
     cat: "الحمام المغربي",
-    price: null,
+    price: 175,
     oldPrice: null,
     stock: null,
     tag: "",
     desc: "بيجيلك بشكلين: بودرة بتخلطيها بنفسك، أو معجون جاهز للاستخدام على طول.",
     status: "published",
     /* بولة المعجون الأخضر، وبعدها برطمانات بودرة السدر. صورة الكيس الشفاف اتشالت: ندى قالت إنها حنة مش سدر. */
+    images: ["assets/img/products/sidr-paste-1.jpg", "assets/img/products/henna-paste-3.jpg"],
+    variants: []
+},
+  {
+    /* نفس السدر بالحجم الكبير */
+    id: "sidr-250",
+    name: "السدر 250 جم",
+    cat: "الحمام المغربي",
+    price: 310,
+    oldPrice: null,
+    stock: null,
+    tag: "",
+    desc: "بيجيلك بشكلين: بودرة بتخلطيها بنفسك، أو معجون جاهز للاستخدام على طول.",
+    status: "published",
     images: ["assets/img/products/sidr-paste-1.jpg", "assets/img/products/henna-paste-3.jpg"],
     variants: []
   },
