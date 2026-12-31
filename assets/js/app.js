@@ -99,6 +99,7 @@
       "كريمات": '<circle cx="12" cy="13" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 7h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
       "شفايف": '<path d="M5 13c3-3 11-3 14 0-3 4-11 4-14 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
       "إكسسوارات": '<circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 4.5v15" stroke="currentColor" stroke-width="1.6"/>',
+      "غسول": '<path d="M12 3.5s6 6.6 6 10.4a6 6 0 01-12 0c0-3.8 6-10.4 6-10.4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
       "الكل": '<path d="M12 20s-7-4.4-7-9a4 4 0 017-2.6A4 4 0 0119 11c0 4.6-7 9-7 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'
     };
     return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (paths[cat] || paths["الكل"]) + "</svg>";

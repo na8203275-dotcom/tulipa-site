@@ -168,11 +168,11 @@ window.TULIPA_PRODUCTS = [
     id: "aloe-gel",
     name: "جل ألوفيرا 250 مل",
     cat: "كريمات",
-    price: null,
+    price: 125,
     oldPrice: null,
     stock: null,
     tag: "",
-    desc: "ترطيب خفيف وتهدئة للبشرة",
+    desc: "تهدئة البشرة وترطيبها وتسهيل الشيفينج",
     status: "published",
     images: ["assets/img/products/aloe-gel-1.webp"],
     variants: []
@@ -250,6 +250,36 @@ window.TULIPA_PRODUCTS = [
     status: "published",
     /* البرطمان البرتقان هو صورة الغلاف، وبعده بولة المعجون البرتقان اللي مكتوب عليها «مشاط» */
     images: ["assets/img/products/mishat-malaki-1.jpg", "assets/img/products/henna-paste-2.webp"],
+    variants: []
+  },
+
+  /* ---------- الغسول الزيتي: حجمين، والصورة لسه ---------- */
+  {
+    /* الصورة مؤقتة لحد ما ندى ترفع صور الغسول */
+    id: "cleansing-oil-20",
+    name: "الغسول الزيتي 20 مل",
+    cat: "غسول",
+    price: 145,
+    oldPrice: null,
+    stock: null,
+    tag: "",
+    desc: "تنضيف البشرة من بقايا الميكب والصن سكرين",
+    status: "published",
+    images: ["assets/img/products/coming-soon.svg"],
+    variants: []
+  },
+  {
+    /* الصورة مؤقتة لحد ما ندى ترفع صور الغسول */
+    id: "cleansing-oil-50",
+    name: "الغسول الزيتي 50 مل",
+    cat: "غسول",
+    price: 230,
+    oldPrice: null,
+    stock: null,
+    tag: "",
+    desc: "تنضيف البشرة من بقايا الميكب والصن سكرين",
+    status: "published",
+    images: ["assets/img/products/coming-soon.svg"],
     variants: []
   }
 ];
