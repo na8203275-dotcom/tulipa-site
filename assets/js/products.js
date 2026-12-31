@@ -119,15 +119,15 @@ window.TULIPA_PRODUCTS = [
     variants: []
   },
   {
-    /* برطمان الماكرون الوردي/الكريمي: بلسم شفايف نسائي */
+    /* برطمان الماكرون الوردي/الكريمي: ليب بالم نسائي */
     id: "lip-balm",
-    name: "بلسم الشفايف",
+    name: "ليب بالم",
     cat: "شفايف",
     price: null,
     oldPrice: null,
     stock: null,
     tag: "",
-    desc: "بلسم مرطب للشفايف في برطمان على شكل ماكرون",
+    desc: "ليب بالم مرطب للشفايف في برطمان على شكل ماكرون",
     status: "published",
     images: [
       "assets/img/products/lip-balm-jar-1.webp",
@@ -136,9 +136,9 @@ window.TULIPA_PRODUCTS = [
     variants: []
   },
   {
-    /* الأنبوب الأزرق: بلسم شفايف رجالي، منتج لوحده مش لون من بلسم المكارون */
+    /* الأنبوب الأزرق: ليب بالم رجالي، منتج لوحده مش لون من ليب بالم المكارون */
     id: "lip-balm-men",
-    name: "بلسم شفايف رجالي",
+    name: "ليب بالم رجالي",
     cat: "شفايف",
     price: null,
     oldPrice: null,
