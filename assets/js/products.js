@@ -146,7 +146,7 @@ window.TULIPA_PRODUCTS = [
     tag: "",
     desc: "ترطيب للشفايف في أنبوب أزرق",
     status: "published",
-    images: ["assets/img/products/lip-balm-1.webp"],
+    images: ["assets/img/products/lip-balm-men-1.webp"],
     variants: []
   },
   {
