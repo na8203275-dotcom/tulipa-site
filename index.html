@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>توليبا كوزماتكس — سكين كير مصري</title>
+<meta name="description" content="توليبا كوزماتكس: سيرومات وكريمات وعناية بالبشرة، بكميات صغيرة وتغليف بإيدنا. اطلبي من الموقع على واتساب.">
+<meta name="theme-color" content="#7B2D4E">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/Cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="tulip" viewBox="0 0 64 64">
+    <path d="M32 5c5.6 6.4 7.6 14.6 0 22.6-7.6-8-5.6-16.2 0-22.6z" fill="currentColor"/>
+    <path d="M20.6 9.2c-8 5.2-10.2 16.4-3 23.4 5.2 2 10.4-2 10.4-9.2 0-6-3-11.2-7.4-14.2z" fill="currentColor" opacity=".78"/>
+    <path d="M43.4 9.2c8 5.2 10.2 16.4 3 23.4-5.2 2-10.4-2-10.4-9.2 0-6 3-11.2 7.4-14.2z" fill="currentColor" opacity=".78"/>
+    <path d="M32 30v27" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".55"/>
+    <path d="M32 46c-8.6 0-13-4.4-14-11 8.6 0 13 4.4 14 11z" fill="currentColor" opacity=".45"/>
+  </symbol>
+</svg>
+
+<div class="setup-bar" id="setupBar" hidden>
+  نسخة تجريبية — الأسعار والصور والمحتوى محتاجين تأكيد من ندى قبل النشر
+</div>
+
+<div class="marquee" aria-hidden="true"><div id="marquee"></div></div>
+
+<header class="site-header">
+  <button class="icon-btn cart-btn" id="cartBtn" type="button" aria-label="السلة">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1.2 11.2a2 2 0 01-2 1.8H9.2a2 2 0 01-2-1.8L6 8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 016 0V8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <span class="cart-count" id="cartCount" hidden>0</span>
+  </button>
+
+  <a class="brand" href="#top">
+    <svg class="brand-mark" id="brandMark" viewBox="0 0 64 64" aria-hidden="true"><use href="#tulip"></use></svg>
+    <img class="brand-logo" id="brandLogo" alt="توليبا كوزماتكس" hidden>
+    <span class="brand-name" id="brandName">توليبا</span>
+  </a>
+
+  <div class="header-end">
+    <a class="icon-btn" id="headerWa" href="#contact" aria-label="واتساب">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-4-1.1L4 20z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <svg class="hero-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#tulip"></use></svg>
+      <p class="eyebrow">توليبا كوزماتكس</p>
+      <h1>سكين كير بسيط<br>بيبان على بشرتك</h1>
+      <p class="hero-sub" id="brandTag">سكين كير مصري بمكونات بسيطة، ونتيجة بتحسيها</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#products">اتفرجي على المنتجات</a>
+        <a class="btn btn-ghost" href="#contact">كلميني على واتساب</a>
+      </div>
+      <figure class="hero-photo"><img src="assets/img/hero-serums.jpg" alt="مجموعة سيرومات توليبا" width="864" height="1152"></figure>
+    </div>
+  </section>
+
+  <section class="strip" aria-label="مميزات">
+    <div class="strip-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h10v9H3z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 10h4l3 3v3h-7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7" cy="18" r="1.7" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="18" r="1.7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><b>شحن لكل المحافظات</b></div>
+    <div class="strip-item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><b>توصيل ٧–١٠ أيام</b></div>
+    <div class="strip-item"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#tulip"></use></svg><b>بتتغلّف بإيدنا</b></div>
+  </section>
+
+  <section class="section" id="products">
+    <div class="section-head">
+      <h2>منتجاتنا</h2>
+      <p>اختاري القسم، وبعدين دوسي على المنتج تشوفي تفاصيله.</p>
+    </div>
+    <div class="tiles" id="catTiles" role="tablist" aria-label="أقسام المنتجات"></div>
+    <div class="grid" id="productGrid"></div>
+  </section>
+
+  <section class="section why">
+    <div class="section-head">
+      <h2>ليه توليبا</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <h3>كميات صغيرة</h3>
+        <p>بنصنع على دفعات صغيرة، عشان اللي بيوصلك يكون طازة ومتغلف كويس.</p>
+      </div>
+      <div class="why-item">
+        <h3>بنساعدك تختاري</h3>
+        <p>مش عارفة إيه المناسب لبشرتك؟ ابعتيلي نوع بشرتك وأنا أقولك على اللي يناسبها.</p>
+      </div>
+      <div class="why-item">
+        <h3>بتتكلمي معانا</h3>
+        <p>أي سؤال قبل أو بعد الشراء، على واتساب على طول.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reviews" id="reviews" hidden>
+    <div class="section-head"><h2>كلام العميلات</h2></div>
+    <div class="reviews-grid" id="reviewsGrid"></div>
+  </section>
+
+  <section class="section faq" id="faq">
+    <div class="section-head"><h2>أسئلة بتتكرر</h2></div>
+    <div class="faq-list" id="faqList"></div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="contact-card">
+      <h2>محتاجة مساعدة؟</h2>
+      <p>ابعتيلي على واتساب أو على صفحة توليبا، وهرد عليك بنفسي.</p>
+      <div class="contact-actions">
+        <a class="btn btn-primary" id="waBtn" href="#" target="_blank" rel="noopener">واتساب</a>
+        <a class="btn btn-ghost" id="fbBtn" href="#" target="_blank" rel="noopener">صفحة توليبا</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-brand">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#tulip"></use></svg>
+    <span>توليبا كوزماتكس</span>
+  </div>
+  <p class="footer-note">سكين كير مصري · شحن لكل المحافظات · الدفع والتوصيل بيتأكدوا على واتساب</p>
+  <p class="footer-copy">© 2026 توليبا كوزماتكس</p>
+</footer>
+
+<!-- شريط السلة اللي تحت -->
+<div class="cart-bar" id="cartBar" hidden>
+  <div class="cart-bar-info">
+    <span id="cartBarCount">0 منتجات</span>
+    <b id="cartBarTotal">0 ج.م</b>
+  </div>
+  <button class="btn btn-light" type="button" id="cartBarBtn">اعرضي السلة</button>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<!-- شيت المنتج -->
+<aside class="sheet sheet-product" id="productSheet" hidden role="dialog" aria-modal="true" aria-label="تفاصيل المنتج">
+  <div class="sheet-head">
+    <h2 class="sheet-kicker">تفاصيل المنتج</h2>
+    <button class="sheet-close" type="button" data-close-sheet aria-label="اقفلي">✕</button>
+  </div>
+  <div class="sheet-body" id="productSheetBody"></div>
+</aside>
+
+<!-- شيت السلة -->
+<aside class="sheet sheet-cart" id="cartSheet" hidden role="dialog" aria-modal="true" aria-label="السلة">
+  <div class="sheet-head">
+    <h2 class="sheet-kicker">السلة</h2>
+    <button class="sheet-close" type="button" data-close-sheet aria-label="اقفلي">✕</button>
+  </div>
+  <div class="sheet-body">
+
+    <section class="cart-step" data-step-name="cart">
+      <div id="cartItems"></div>
+      <div id="cartTotals"></div>
+      <div class="promo" id="promoWrap">
+        <form class="promo-form" id="promoForm">
+          <input id="promoInput" type="text" placeholder="كود الخصم" autocomplete="off" aria-label="كود الخصم">
+          <button class="btn btn-dark" type="submit">تطبيق</button>
+        </form>
+        <p class="promo-msg" id="promoMsg" aria-live="polite"></p>
+      </div>
+      <div class="cart-foot" id="cartFoot"></div>
+    </section>
+
+    <section class="cart-step" data-step-name="info" hidden>
+      <form id="checkoutForm" novalidate>
+        <h2 class="step-title">بيانات التوصيل</h2>
+        <label class="field">
+          <span>الاسم</span>
+          <input id="fName" type="text" autocomplete="name" placeholder="اسمك بالكامل">
+          <em class="field-err" data-err="name" hidden></em>
+        </label>
+        <label class="field">
+          <span>الموبايل</span>
+          <input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01012345678">
+          <em class="field-err" data-err="phone" hidden></em>
+        </label>
+        <label class="field">
+          <span>المحافظة</span>
+          <select id="fGov"></select>
+          <em class="field-err" data-err="gov" hidden></em>
+        </label>
+        <label class="field">
+          <span>العنوان بالتفصيل</span>
+          <textarea id="fAddress" rows="3" placeholder="الشارع، رقم العمارة، الدور، علامة مميزة"></textarea>
+          <em class="field-err" data-err="address" hidden></em>
+        </label>
+        <label class="field">
+          <span>ملاحظات (اختياري)</span>
+          <input id="fNotes" type="text" placeholder="حاجة تحبي تقوليها عن الطلب">
+        </label>
+        <button class="btn btn-primary btn-block" type="submit">راجعي الطلب</button>
+        <button class="btn btn-ghost btn-block" type="button" data-step="cart">رجّعي للسلة</button>
+      </form>
+    </section>
+
+    <section class="cart-step" data-step-name="confirm" hidden>
+      <div id="confirmBody"></div>
+      <form id="confirmForm">
+        <button class="btn btn-primary btn-block" type="submit">ابعت الطلب على واتساب</button>
+        <button class="btn btn-ghost btn-block" type="button" data-step="cart">رجّعي للسلة</button>
+      </form>
+      <p class="confirm-note">مش هتدفعي هنا. بنأكد الطلب والشحن مع بعض على واتساب.</p>
+    </section>
+
+    <section class="cart-step" data-step-name="done" hidden>
+      <div id="doneBody"></div>
+    </section>
+
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
