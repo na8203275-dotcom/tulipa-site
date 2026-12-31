@@ -218,7 +218,7 @@ window.TULIPA_PRODUCTS = [
     tag: "",
     desc: "تثبيت للحواجب وعناية بالرموش",
     status: "published",
-    images: ["assets/img/products/henna-paste-2.webp"],
+    images: ["assets/img/products/brow-comb-1.webp"],
     variants: []
   },
 
