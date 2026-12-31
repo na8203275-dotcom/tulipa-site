@@ -106,15 +106,26 @@
     return p.variants[0];
   }
 
-  /* صور المنتج: لو له لون، صور اللون. لو لسه مفيش صور، صورة مؤقتة. */
+  /* صور المنتج: أول حاجة صور اللون المختار، وبعدها صور باقي الألوان،
+     وبعدين صور المنتج العامة. كده كل صور المنتج بتظهر في المعرض مهما كان
+     اللون اللي واقف عليه، ومفيش صورة بتتكرر. */
   function gallery(p, variantId) {
     if (!p) return [];
+    var out = [];
+    function add(list) {
+      if (!list || !list.length) return;
+      for (var i = 0; i < list.length; i++) {
+        var src = list[i];
+        if (src && out.indexOf(src) === -1) out.push(src);
+      }
+    }
     if (p.variants && p.variants.length) {
       var v = variantOf(p, variantId);
-      if (v && v.images && v.images.length) return v.images;
+      if (v) add(v.images);
+      for (var k = 0; k < p.variants.length; k++) add(p.variants[k].images);
     }
-    if (p.images && p.images.length) return p.images;
-    return [];
+    add(p.images);
+    return out;
   }
 
   function cover(p, variantId) {

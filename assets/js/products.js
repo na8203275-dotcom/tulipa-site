@@ -195,7 +195,6 @@ window.TULIPA_PRODUCTS = [
     ]
   },
   {
-    /* صورة المشاط اللي ندى قالت إنها بتاعة المشاط كمان — نفس صورة معجون الحنة */
     id: "brow-comb",
     name: "ممشط حواجب",
     cat: "إكسسوارات",
@@ -221,7 +220,7 @@ window.TULIPA_PRODUCTS = [
     tag: "",
     desc: "بيجيلك بشكلين: بودرة بتخلطيها بنفسك، أو معجون جاهز للاستخدام على طول.",
     status: "published",
-    images: ["assets/img/products/sidr-paste-1.jpg", "assets/img/products/sidr-powder-1.jpg"],
+    images: ["assets/img/products/sidr-paste-1.jpg", "assets/img/products/sidr-powder-1.jpg", "assets/img/products/henna-paste-3.jpg"],
     variants: []
   },
   {
@@ -232,9 +231,10 @@ window.TULIPA_PRODUCTS = [
     oldPrice: null,
     stock: null,
     tag: "",
-    desc: "",
+    desc: "معجون حنة جاهز في برطمان.",
     status: "published",
-    images: ["assets/img/products/henna-paste-1.jpg", "assets/img/products/henna-paste-2.webp", "assets/img/products/henna-paste-3.jpg"],
+    /* صورة الحنة نفسها بس. صورة البولة البرتقان اللي مكتوب عليها «مشاط» بقت على مشاط ملكي، وصورة بودرة السدر بقت على السدر. */
+    images: ["assets/img/products/henna-paste-1.jpg"],
     variants: []
   },
   {
@@ -247,6 +247,7 @@ window.TULIPA_PRODUCTS = [
     tag: "",
     desc: "",
     status: "published",
+    /* البرطمان البرتقان هو صورة الغلاف، وبعده بولة المعجون البرتقان اللي مكتوب عليها «مشاط» */
     images: ["assets/img/products/mishat-malaki-1.jpg", "assets/img/products/henna-paste-2.webp"],
     variants: []
   }
