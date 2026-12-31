@@ -220,7 +220,8 @@ window.TULIPA_PRODUCTS = [
     tag: "",
     desc: "بيجيلك بشكلين: بودرة بتخلطيها بنفسك، أو معجون جاهز للاستخدام على طول.",
     status: "published",
-    images: ["assets/img/products/sidr-paste-1.jpg", "assets/img/products/sidr-powder-1.jpg", "assets/img/products/henna-paste-3.jpg"],
+    /* بولة المعجون الأخضر، وبعدها برطمانات بودرة السدر. صورة الكيس الشفاف اتشالت: ندى قالت إنها حنة مش سدر. */
+    images: ["assets/img/products/sidr-paste-1.jpg", "assets/img/products/henna-paste-3.jpg"],
     variants: []
   },
   {
