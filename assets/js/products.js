@@ -178,19 +178,6 @@ window.TULIPA_PRODUCTS = [
     variants: []
   },
   {
-    id: "glass-jar-cream",
-    name: "كريم — برطمان زجاج بغطاء فضي",
-    cat: "كريمات",
-    price: null,
-    oldPrice: null,
-    stock: null,
-    tag: "",
-    desc: "",
-    status: "published",
-    images: ["assets/img/products/glass-jar-cream-1.webp"],
-    variants: []
-  },
-  {
     id: "bonnet",
     name: "بونيه ساتان",
     cat: "إكسسوارات",
