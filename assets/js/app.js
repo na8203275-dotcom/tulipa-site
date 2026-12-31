@@ -64,6 +64,13 @@
     }
   }
 
+  /* الشريط الأخضر ثابت فوق، فبنقيس ارتفاعه عشان الهيدر يزح تحته بالظبط */
+  function setMarqueeHeight() {
+    var bar = document.querySelector(".marquee");
+    if (!bar) return;
+    document.documentElement.style.setProperty("--marquee-h", bar.offsetHeight + "px");
+  }
+
   function renderMarquee() {
     var el = $("#marquee");
     if (!el) return;
@@ -77,6 +84,7 @@
     var line = bits.join("  ·  ") + "  ·  ";
     var half = line.repeat(4);
     el.innerHTML = '<span class="marquee-track"><span>' + C.esc(half) + "</span><span>" + C.esc(half) + "</span></span>";
+    setMarqueeHeight();
   }
 
   /* ---------------- الفلاتر ---------------- */

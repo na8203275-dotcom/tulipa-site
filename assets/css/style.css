@@ -89,6 +89,9 @@ p { margin: 0; }
 
 /* ---------------- الشريط المتحرك ---------------- */
 .marquee {
+  position: sticky;
+  top: 0;
+  z-index: 31;
   background: var(--primary);
   color: #fff;
   overflow: hidden;
@@ -112,7 +115,8 @@ p { margin: 0; }
 /* ---------------- الهيدر ---------------- */
 .site-header {
   position: sticky;
-  top: 0;
+  /* بيتزح تحت الشريط الأخضر اللي بقى ثابت فوق */
+  top: var(--marquee-h, 34px);
   z-index: 30;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
