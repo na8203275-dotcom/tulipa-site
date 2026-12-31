@@ -16,7 +16,8 @@
     step: "cart",
     openProduct: null,
     openQty: 1,
-    lastOrder: null
+    lastOrder: null,
+    sending: false
   };
 
   /* ---------------- الألوان والبراند ---------------- */
@@ -408,7 +409,7 @@
     $$(".cart-step").forEach(function (el) {
       el.hidden = el.getAttribute("data-step-name") !== step;
     });
-    if (step === "confirm") renderConfirm();
+    if (step === "confirm") { hideSubmitError(); renderConfirm(); }
     renderCart();
     var sheet = $("#cartSheet");
     if (sheet) sheet.scrollTop = 0;
@@ -475,6 +476,27 @@
   }
 
   /* ---------------- إنهاء الطلب ---------------- */
+  function setSubmitBusy(busy) {
+    var btn = $("#confirmForm button[type=submit]");
+    if (!btn) return;
+    btn.disabled = !!busy;
+    btn.textContent = busy ? "بنبعت الطلب..." : "أكدي الطلب";
+  }
+
+  function showSubmitError(fields) {
+    var el = $("#orderErr");
+    if (!el) return;
+    var msg = "الطلب مامشيش. اتأكدي من النت وجربي تاني — بياناتك لسه زي ما هي.";
+    if (fields && fields.length) msg = "في حاجة في البيانات ناقصة أو مش مظبوطة. راجعيها وجربي تاني.";
+    el.textContent = msg;
+    el.hidden = false;
+  }
+
+  function hideSubmitError() {
+    var el = $("#orderErr");
+    if (el) { el.textContent = ""; el.hidden = true; }
+  }
+
   function submitOrder() {
     var c = customerFromForm();
     var errs = validateCustomer(c);
@@ -482,66 +504,75 @@
 
     var rows = C.lines();
     if (!rows.length) { goStep("cart"); return; }
+    if (state.sending) return;
+
+    hideSubmitError();
+    state.sending = true;
+    setSubmitBusy(true);
 
     var t = C.totals(rows, state.code, c.gov);
     var order = { id: C.orderId(), customer: c, rows: rows, totals: t };
-    var text = C.orderText(order);
-    state.lastOrder = { order: order, text: text };
 
-    C.saveOrder(order);
-    C.write(C.KEYS.customer, c);
+    var body = {
+      orderId: order.id,
+      customer: c,
+      rows: rows.map(function (l) {
+        return { key: l.key, name: l.name, qty: l.qty, price: l.price };
+      }),
+      totals: {
+        subtotal: t.subtotal,
+        shipping: t.shipping,
+        discount: t.discount,
+        total: t.total,
+        discountLabel: t.discountLabel || ""
+      },
+      page: location.pathname,
+      clientTs: new Date().toISOString()
+    };
 
-    var link = C.waLink(text);
-    if (link) {
-      window.open(link, "_blank", "noopener");
-    }
-
-    $("#cartItems").innerHTML = "";
-    goStep("done");
-    renderDone();
+    fetch("/api/order", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(body)
+    })
+      .then(function (res) {
+        return res.json().then(function (j) { return { status: res.status, body: j }; });
+      })
+      .then(function (r) {
+        state.sending = false;
+        setSubmitBusy(false);
+        if (!r.body || !r.body.ok) { showSubmitError(r.body && r.body.fields); return; }
+        order.id = r.body.id || order.id;
+        state.lastOrder = { order: order };
+        C.saveOrder(order);
+        C.write(C.KEYS.customer, c);
+        C.clearCart();
+        C.drop(C.KEYS.code);
+        state.code = "";
+        goStep("done");
+        renderDone();
+      })
+      .catch(function () {
+        state.sending = false;
+        setSubmitBusy(false);
+        showSubmitError(null);
+      });
   }
 
   function renderDone() {
     var box = $("#doneBody");
     if (!box || !state.lastOrder) return;
     var o = state.lastOrder.order;
-    var hasWa = !!C.waLink("x");
     box.innerHTML =
       '<svg class="done-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#tulip"></use></svg>' +
-      "<h2>طلبك جاهز</h2>" +
+      "<h2>وصلنا طلبك</h2>" +
       '<p class="done-sub">رقم الطلب <b>' + C.esc(o.id) + "</b></p>" +
-      (hasWa
-        ? '<p>فتحنا لك واتساب برسالة الطلب كاملة. ابعتيها وهنأكد معاكي التفاصيل والشحن.</p>'
-        : '<p class="is-warn">رقم واتساب المتجر لسه مش متظبط، فانسخي الطلب وابعتي على صفحة توليبا.</p>') +
+      "<p>سجلنا الطلب بتفاصيله، وهنكلمك على " + C.esc(o.customer.phone) + " لتأكيد التفاصيل والشحن.</p>" +
       '<div class="done-actions">' +
-        '<button class="btn btn-primary btn-block" type="button" data-copy-order>انسخي الطلب</button>' +
-        (hasWa ? '<a class="btn btn-ghost btn-block" href="' + C.esc(C.waLink(state.lastOrder.text)) + '" target="_blank" rel="noopener">افتحي واتساب تاني</a>' : "") +
-        '<button class="btn btn-ghost btn-block" type="button" data-close-cart>تمام</button>' +
+        '<button class="btn btn-primary btn-block" type="button" data-close-cart>تمام</button>' +
       "</div>";
-    C.clearCart();
-    C.drop(C.KEYS.code);
-    state.code = "";
   }
 
-  function copyOrder() {
-    if (!state.lastOrder) return;
-    var text = state.lastOrder.text;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { toast("اتنسخ ✓"); }, fallback);
-    } else fallback();
-
-    function fallback() {
-      var ta = document.createElement("textarea");
-      ta.value = text;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy"); toast("اتنسخ ✓"); } catch (e) { toast("مش عارف أنسخ، جرّبي تحدديه بإيدك"); }
-      document.body.removeChild(ta);
-    }
-  }
 
   /* ---------------- الأسئلة والتواصل ---------------- */
   function renderFaq() {
@@ -632,7 +663,7 @@
   /* ---------------- الأحداث ---------------- */
   function bind() {
     document.addEventListener("click", function (e) {
-      var t = e.target.closest("[data-add],[data-inc],[data-dec],[data-open],[data-cat],[data-cart-inc],[data-cart-dec],[data-cart-del],[data-step],[data-close-cart],[data-add-sheet],[data-pqty],[data-copy-order],[data-apply-code],[data-variant],[data-size],[data-thumb]");
+      var t = e.target.closest("[data-add],[data-inc],[data-dec],[data-open],[data-cat],[data-cart-inc],[data-cart-dec],[data-cart-del],[data-step],[data-close-cart],[data-add-sheet],[data-pqty],[data-apply-code],[data-variant],[data-size],[data-thumb]");
 
       if (e.target.closest("[data-close-sheet]") || e.target.id === "scrim") { closeSheets(); return; }
       if (e.target.closest("#cartBtn") || e.target.closest("#cartBarBtn")) { openCart("cart"); return; }
@@ -670,7 +701,6 @@
         renderProductSheet();
         return;
       }
-      if (d.copyOrder !== undefined) { copyOrder(); return; }
       if (d.applyCode !== undefined) { applyCode(); return; }
     });
 
