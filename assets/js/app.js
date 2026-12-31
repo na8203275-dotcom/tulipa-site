@@ -559,6 +559,12 @@
       });
   }
 
+  function doneContactHtml() {
+    var phone = (T.contact && T.contact.whatsapp) || "";
+    if (!phone) return "";
+    return '<p class="done-contact">ولو محتاجة حاجة، كلميني على <a href="tel:+' + C.waNumber() + '"><bdi dir="ltr">' + C.esc(phone) + "</bdi></a></p>";
+  }
+
   function renderDone() {
     var box = $("#doneBody");
     if (!box || !state.lastOrder) return;
@@ -568,6 +574,7 @@
       "<h2>وصلنا طلبك</h2>" +
       '<p class="done-sub">رقم الطلب <b>' + C.esc(o.id) + "</b></p>" +
       "<p>سجلنا الطلب بتفاصيله، وهنكلمك على " + C.esc(o.customer.phone) + " لتأكيد التفاصيل والشحن.</p>" +
+      doneContactHtml() +
       '<div class="done-actions">' +
         '<button class="btn btn-primary btn-block" type="button" data-close-cart>تمام</button>' +
       "</div>";
@@ -586,14 +593,15 @@
   }
 
   function renderReviews() {
-    var list = (T.reviews) || [];
+    /* الكلام كله في reviews.js — من غير أسماء ومن غير نجوم. */
+    var all = window.TULIPA_REVIEWS || [];
+    var list = all.filter(function (r) { return r.home; });
     var sec = $("#reviews");
     if (!sec) return;
     if (!list.length) { sec.hidden = true; return; }
     sec.hidden = false;
     $("#reviewsGrid").innerHTML = list.map(function (r) {
-      return '<blockquote class="review">' + C.esc(r.text) +
-        "<cite>" + C.esc(r.name || "عميلة توليبا") + "</cite></blockquote>";
+      return '<blockquote class="review">' + C.esc(r.text) + "</blockquote>";
     }).join("");
   }
 

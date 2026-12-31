@@ -64,6 +64,16 @@
     return '<li><h2><span class="pp-num">' + (i + 1) + "</span> " + esc(b.title) + "</h2><p>" + esc(b.text) + "</p>" + listHtml + "</li>";
   }).join("");
 
+  var revs = (window.TULIPA_REVIEWS || []).filter(function (r) {
+    return (r.products || []).indexOf(p.id) >= 0;
+  }).slice(0, 4);
+  var reviewsHtml = revs.length
+    ? '<section class="pp-reviews"><h2>من رسايل العميلات</h2>' +
+      '<div class="reviews-grid">' + revs.map(function (r) {
+        return '<blockquote class="review">' + esc(r.text) + "</blockquote>";
+      }).join("") + "</div></section>"
+    : "";
+
   var thumbs = imgs.length > 1
     ? '<div class="pp-thumbs">' + imgs.map(function (src, i) {
         return '<button class="pp-thumb' + (i === 0 ? " is-active" : "") + '" type="button" data-src="' + esc(src) + '"><img src="' + esc(src) + '" alt="" loading="lazy"></button>';
@@ -88,6 +98,7 @@
         ctaHtml +
       "</div>" +
       '<ol class="pp-blocks">' + blocksHtml + "</ol>" +
+      reviewsHtml +
     "</article>";
 
   var main = document.getElementById("ppMain");

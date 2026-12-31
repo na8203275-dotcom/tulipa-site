@@ -40,7 +40,7 @@ window.TULIPA = {
     /* رقم واتساب الطلبات — دولي، من غير + ومن غير مسافات.
        مثال: "201234567890"  (٢٠١ + الرقم من غير الصفر)
        سيبيها فاضية لحد ما نتأكد من الرقم الصح. */
-    whatsapp: "",
+    whatsapp: "01207175347",
     facebook: "https://www.facebook.com/share/1HDUNYHWz7/",
     instagram: ""
   },
