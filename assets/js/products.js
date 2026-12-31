@@ -91,7 +91,7 @@ window.TULIPA_PRODUCTS = [
     id: "lash-serum",
     name: "سيروم الرموش",
     cat: "سيرومات",
-    price: null,
+    price: 175,
     oldPrice: null,
     stock: null,
     tag: "",
@@ -99,9 +99,7 @@ window.TULIPA_PRODUCTS = [
     status: "published",
     images: [
       "assets/img/products/lash-serum-1.webp",
-      "assets/img/products/lash-serum-2.jpg",
-      "assets/img/products/eye-cream-2.jpg",
-      "assets/img/products/eye-cream-3.jpg"
+      "assets/img/products/lash-serum-2.jpg"
     ],
     variants: []
   },
@@ -140,7 +138,7 @@ window.TULIPA_PRODUCTS = [
     id: "lip-balm-men",
     name: "ليب بالم رجالي",
     cat: "شفايف",
-    price: null,
+    price: 85,
     oldPrice: null,
     stock: null,
     tag: "",
@@ -154,7 +152,7 @@ window.TULIPA_PRODUCTS = [
     id: "lip-scrub",
     name: "ليب اسكراب",
     cat: "شفايف",
-    price: null,
+    price: 55,
     oldPrice: null,
     stock: null,
     tag: "",
