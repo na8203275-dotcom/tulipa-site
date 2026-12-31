@@ -207,6 +207,20 @@ window.TULIPA_PRODUCTS = [
       { id: "lavender", label: "لافندر", color: "#B9A7D6", images: ["assets/img/products/bonnet-lavender.webp"] }
     ]
   },
+  {
+    /* صورة المشاط اللي ندى قالت إنها بتاعة المشاط كمان — نفس صورة معجون الحنة */
+    id: "brow-comb",
+    name: "ممشط حواجب",
+    cat: "إكسسوارات",
+    price: 100,
+    oldPrice: null,
+    stock: null,
+    tag: "",
+    desc: "تثبيت للحواجب وعناية بالرموش",
+    status: "published",
+    images: ["assets/img/products/henna-paste-2.webp"],
+    variants: []
+  },
 
   /* ---------- الحمام المغربي: مسودات لحد ما ندى تقرر ---------- */
   {
